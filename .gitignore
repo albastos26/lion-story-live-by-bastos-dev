@@ -1,0 +1,9 @@
+node_modules/
+dist/
+data/
+data-old-*/
+vendor/
+*.log
+.env
+.vercel/
+.env.local
