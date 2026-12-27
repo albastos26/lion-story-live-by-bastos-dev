@@ -62,6 +62,7 @@ export function HomePage() {
           </> : data && <><h1>{t('Le prochain concert n’est pas encore annoncé')}</h1><p>{t('Revenez bientôt.')}</p></>}
           {error && <Notice kind="bad">{error}</Notice>}
         </div>
+        <a className="maker" href="https://github.com/albastos26" target="_blank" rel="noopener" aria-label={t('Site réalisé par Bastos')} title={t('Site réalisé par Bastos')} />
       </section>
 
       {next && !live && <section className="count-band"><p>{next.startsAt > now ? t('Le direct commence dans') : t('Le direct va commencer. Entrez dans la salle et restez là.')}</p>{next.startsAt > now && <Countdown to={next.startsAt} now={now} />}</section>}

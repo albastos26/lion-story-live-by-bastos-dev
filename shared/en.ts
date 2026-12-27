@@ -91,6 +91,7 @@ export const en: Record<string, string> = {
   'Le signal vidéo arrive.': 'The video signal is arriving.', 'Aucune image n’arrive pour le moment.': 'No picture is arriving at the moment.', 'Pas de signal (réponse {n}). Vérifiez que OBS envoie bien l’image.': 'No signal (answer {n}). Check that OBS is sending the picture.', 'Le lecteur répond. Vérifiez l’image dans l’aperçu.': 'The player answers. Check the picture in the preview.', 'L’adresse répond, mais ce n’est pas une vidéo en direct.': 'The address answers, but it is not a live video.', 'Le service vidéo ne répond pas.': 'The video service does not answer.',
   'Mettez d’abord le concert sur « Annoncé » dans les réglages.': 'Set the concert to “Announced” in the settings first.', 'La vidéo du concert est encore en préparation. Réessayez dans un instant.': 'The recording is still being prepared. Try again in a moment.', '« {title} » est encore en direct. Terminez-le d’abord.': '“{title}” is still live. End it first.', 'Ce concert n’est pas en direct.': 'This concert is not live.', 'Ce concert n’a pas encore commencé.': 'This concert has not started yet.',
   // online and cameras
+  'Site réalisé par Bastos': 'Site by Bastos',
   'Le service vidéo n’est pas encore connecté au site.': 'The video service is not connected to the site yet.',
   'La caméra « {name} » n’envoie pas d’image. Retour à la précédente.': 'The camera “{name}” sends no picture. Back to the previous one.',
   'ou composez': 'or dial',
