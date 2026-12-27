@@ -337,7 +337,7 @@ td .btn { min-height: 38px; padding: 5px 12px; }
 .with-poster .btn.ticket b { border-color: #f3b83f88; }
 .with-poster .btn.quiet { background: #23100622; color: var(--ink); }
 .with-poster .btn.quiet:hover { background: #23100638 !important; }
-.top:has(~ .home .with-poster) :is(a, button) { color: var(--ink); }
+.top:has(~ .home .with-poster) :is(a, button), .with-poster .maker { color: var(--ink); }
 .code { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .top:has(~ .split)::before { content: ''; position: absolute; inset: 0 0 -30px; z-index: -1; background: linear-gradient(#120803d9, #12080300); }
 .split-art.poster { width: 100%; object-fit: cover; object-position: 50% 30%; }
@@ -349,8 +349,11 @@ td .btn { min-height: 38px; padding: 5px 12px; }
 .tile span { position: absolute; inset: auto 0 0; padding: 3px 8px; background: #120803cc; text-align: left; font-size: .85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* The builder's signature: always there, never in the way. */
-.maker { position: absolute; left: var(--gut); bottom: 26px; width: 74px; height: 44px; opacity: .72; background: currentColor; color: inherit; -webkit-mask: url(/bastos.svg) left center / 74px auto no-repeat; mask: url(/bastos.svg) left center / 74px auto no-repeat; transition: opacity .2s; }
+.maker { position: absolute; left: var(--gut); bottom: 22px; display: flex; align-items: center; height: 44px; color: inherit; text-decoration: none; opacity: .74; transition: opacity .2s; }
+.maker i { width: 66px; height: 16px; background: currentColor; -webkit-mask: url(/bastos.svg) left center / contain no-repeat; mask: url(/bastos.svg) left center / contain no-repeat; }
+.maker span { margin-left: 10px; padding-left: 10px; border-left: 1px solid; border-color: color-mix(in srgb, currentColor 35%, transparent); font-size: .76rem; font-weight: 550; line-height: 16px; background: linear-gradient(currentColor, currentColor) 10px 100% / 0 1px no-repeat; transition: background-size .25s ease-out; }
 .maker:hover, .maker:focus-visible { opacity: 1; }
+.maker:hover span, .maker:focus-visible span { background-size: calc(100% - 10px) 1px; }
 
 /* ---------- access and mark ---------- */
 .mark { position: absolute; z-index: 2; pointer-events: none; font-size: clamp(.8rem, 1.6cqi, 1.15rem); font-weight: 600; white-space: pre; color: #fff; opacity: .42; text-shadow: 0 0 3px #000, 0 1px 2px #000; user-select: none; transition: opacity .4s; }
@@ -400,9 +403,9 @@ td .btn { min-height: 38px; padding: 5px 12px; }
   .hero-buy, .hero-buy .btn { width: 100%; }
   .with-poster { grid-template-columns: 1fr; padding-top: 58px; }
   .with-poster .poster { order: 0; max-height: none; -webkit-mask: none; mask: none; }
-  .with-poster .hero-copy { padding: 20px var(--gut) 28px; gap: 12px; }
+  .with-poster .hero-copy { padding: 20px var(--gut) 52px; gap: 12px; }
   .with-poster h1 { font-size: 2.5rem; }
-  .maker { left: auto; right: var(--gut); bottom: 18px; width: 62px; -webkit-mask-size: 62px auto; mask-size: 62px auto; }
+  .maker { bottom: 14px; }
   .btn.ticket { justify-content: space-between; }
   .asset-note { position: static; padding: 0 var(--gut) 16px; }
   .count-band { display: grid; }
