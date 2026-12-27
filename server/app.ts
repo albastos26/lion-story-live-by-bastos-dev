@@ -1,3 +1,4 @@
+import { shownStatus } from '../shared/over.ts';
 import crypto from 'node:crypto';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import fs from 'node:fs';
@@ -91,7 +92,7 @@ export function createApp({ cfg, db, media, hub, shows, accesses, tickets, video
   const publicUser = (u: User | null) => u && { id: u.id, name: u.name, email: u.email, organizer: u.role === 'organizer' };
   const publicConcert = (c: Concert) => ({
     id: c.id, title: c.title, description: c.description, venue: c.venue, startsAt: c.starts_at,
-    priceCents: c.price_cents, currency: c.currency, cover: c.cover && (c.cover.startsWith('/') ? c.cover : `/uploads/${c.cover}`), status: c.status,
+    priceCents: c.price_cents, currency: c.currency, cover: c.cover && (c.cover.startsWith('/') ? c.cover : `/uploads/${c.cover}`), status: shownStatus(c.status, c.starts_at),
     liveStartedAt: c.live_started_at, endedAt: c.ended_at, replay: c.replay_enabled ? c.replay_status : 'none',
   });
   /** The concert as this browser may see it. `access` says why the door is closed. */
@@ -105,7 +106,7 @@ export function createApp({ cfg, db, media, hub, shows, accesses, tickets, video
     };
   };
   const studioConcert = async (c: Concert) => ({
-    ...publicConcert(c), autoStart: !!c.auto_start, recordEnabled: !!c.record_enabled, replayEnabled: !!c.replay_enabled,
+    ...publicConcert(c), status: c.status, autoStart: !!c.auto_start, recordEnabled: !!c.record_enabled, replayEnabled: !!c.replay_enabled,
     replay: c.replay_status, chatEnabled: !!c.chat_enabled, slowMode: c.slow_mode, streamKey: c.stream_key,
     valid: (await db.get<{ n: number }>("SELECT COUNT(*) n FROM accesses WHERE concert_id = ? AND status = 'paid'", c.id))!.n,
     waiting: await hub.waiting(c.id),
@@ -169,7 +170,7 @@ export function createApp({ cfg, db, media, hub, shows, accesses, tickets, video
   /** Step 1: name, phone and ticket reference. Creates a waiting request. */
   app.post('/api/concerts/:id/requests', async (req, res) => {
     const c = await concertOr404(req.params.id);
-    if (c.status !== 'scheduled' && c.status !== 'live') fail(409, 'closed', 'Les accès à ce concert sont fermés.');
+    if (!['scheduled', 'live'].includes(shownStatus(c.status, c.starts_at))) fail(409, 'closed', 'Les accès à ce concert sont fermés.');
     const b = requestSchema.parse(req.body);
     const phone = cleanPhone(b.phone, tickets.localPhoneOnly);
     if (tickets.id === 'sinc' && b.ticket.length < 3) fail(400, 'invalid', 'Entrez la référence de votre billet Sinc.', { field: 'ticket' });

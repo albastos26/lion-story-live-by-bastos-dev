@@ -1,3 +1,4 @@
+import { shownStatus } from '../../../shared/over.ts';
 import { useEffect, useState } from 'react';
 import { api, when, type Status, type StudioConcert } from '../api.ts';
 import { t, tn } from '../i18n.ts';
@@ -33,7 +34,7 @@ function List() {
           <Cover concert={c} />
           <div className="desk-main"><h2><Link href={`/studio/${c.id}`}>{c.title}</Link></h2><p>{when(c.startsAt).day}, {when(c.startsAt).time}</p></div>
           <p className="desk-num">{tn(c.valid, '{n} accès validé', '{n} accès validés')}{c.waiting > 0 && <><br /><b>{t('{n} en attente', { n: c.waiting })}</b></>}</p>
-          <p className="desk-status">{c.status === 'live' ? <LiveTag /> : statusName(c.status)}</p>
+          <p className="desk-status">{c.status === 'live' ? <LiveTag /> : shownStatus(c.status, c.startsAt) !== c.status ? t('Date passée') : statusName(c.status)}</p>
           <Link className={`btn ${c.status === 'scheduled' || c.status === 'live' ? 'main' : 'quiet'}`} href={`/studio/${c.id}`}>{c.status === 'scheduled' ? t('Préparer le direct') : c.status === 'live' ? t('Ouvrir la régie') : t('Ouvrir')}</Link>
         </li>
       ))}</ul>

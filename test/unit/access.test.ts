@@ -165,6 +165,17 @@ describe('Sinc: request, validation, link, one device', () => {
   });
 });
 
+test('a concert whose date is long gone is over for the public, until it gets a new date', async () => {
+  const w = await world(), p = new Person(w.base), seen = async () => (await p.call('GET', '/api/concerts')).json.concerts[0].status;
+  const date = (hours: number) => w.app.db.run('UPDATE concerts SET starts_at = ? WHERE id = ?', Date.now() + hours * 3600_000, w.concertId);
+  await date(-11); assert.equal(await seen(), 'scheduled');
+  await date(-13); assert.equal(await seen(), 'ended');
+  assert.equal((await request(p, w.concertId)).status, 409, 'no more ticket requests');
+  assert.equal((await w.organizer.call('GET', '/api/studio/concerts')).json.concerts[0].status, 'scheduled', 'the organizer can still use it');
+  await date(24); assert.equal(await seen(), 'scheduled');
+  await w.dispose();
+});
+
 test('changing the secret cancels all links', async () => {
   const cfg = testConfig(), w = await world(cfg), { code, k } = splitLink(await grant(w.app, w.concertId, 'Sia Secret'));
   process.env.LIVE_SECRET = 'another-secret-of-enough-length';

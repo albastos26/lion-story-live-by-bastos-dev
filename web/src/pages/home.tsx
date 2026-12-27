@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { api, clock, money, when, type Concert } from '../api.ts';
 import { t, tn } from '../i18n.ts';
 import { Cover, Mane } from '../mane.tsx';
-import { Link, LiveTag, Notice, useNow, useSession, useTitle } from '../ui.tsx';
+import { Encore } from '../encore.tsx';
+import { Link, LiveTag, Maker, Notice, useNow, useSession, useTitle } from '../ui.tsx';
 
 export function Countdown({ to, now }: { to: number; now: number }) {
   const s = Math.max(0, Math.floor((to - now) / 1000));
@@ -27,6 +28,8 @@ function Actions({ c }: { c: Concert }) {
   </>;
 }
 
+const Footer = () => <footer><div><p className="wordmark">Lion Story</p><p>{t('Le direct officiel des concerts de Lion Story.')}</p></div><Maker /></footer>;
+
 export function HomePage() {
   useTitle('');
   const { site, me } = useSession();
@@ -48,6 +51,9 @@ export function HomePage() {
   // Nothing is drawn until the concert and the way to buy are known. A stand-in picture here would flash and look like another site.
   if ((!data && !error) || me === undefined) return <main className="home" aria-busy="true"><section className="hero with-poster hero-wait"><p className="sr">{t('Chargement…')}</p></section></main>;
 
+  // Between two concerts: the posters already played, and the lion waiting behind them.
+  if (!next && data) return <main className="home"><Encore past={past} /><Footer /></main>;
+
   return (
     <main className="home">
       <section className={`hero ${next?.cover ? 'with-poster' : ''}`}>
@@ -59,10 +65,10 @@ export function HomePage() {
             <h1>{next.title}</h1>
             <p className="hero-when">{live ? t('Sur scène depuis {time}', { time: clock((now - (next.liveStartedAt ?? now)) / 1000) }) : <><span>{when(next.startsAt).day}</span> <span>{when(next.startsAt).time}</span></>}{next.venue && <><br />{next.venue}</>}</p>
             <div className="hero-buy"><Actions c={next} /></div>
-          </> : data && <><h1>{t('Le prochain concert n’est pas encore annoncé')}</h1><p>{t('Revenez bientôt.')}</p></>}
+          </> : null}
           {error && <Notice kind="bad">{error}</Notice>}
         </div>
-        <a className="maker" href="https://albastos.vercel.app" target="_blank" rel="noopener" aria-label={`${t('Site réalisé par Bastos')}, albastos.vercel.app`}><i aria-hidden="true" /><span>albastos.vercel.app</span></a>
+        <Maker />
       </section>
 
       {next && !live && <section className="count-band"><p>{next.startsAt > now ? t('Le direct commence dans') : t('Le direct va commencer. Entrez dans la salle et restez là.')}</p>{next.startsAt > now && <Countdown to={next.startsAt} now={now} />}</section>}
@@ -90,7 +96,7 @@ export function HomePage() {
           <li key={c.id}><Cover concert={c} /><h3>{c.title}</h3><p>{when(c.liveStartedAt ?? c.startsAt).short}</p>
             {c.canWatch && c.replay === 'ready' && <Link href={`/live/${c.id}`} className="btn quiet">{t('Revoir le concert')}</Link>}</li>
         ))}</ul></section>}
-<footer><p className="wordmark">Lion Story</p><p>{t('Le direct officiel des concerts de Lion Story.')}</p></footer>
+      <Footer />
     </main>
   );
 }

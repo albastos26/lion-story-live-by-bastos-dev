@@ -1,3 +1,4 @@
+import { shownStatus } from '../../../shared/over.ts';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api, ApiError, clock, when, type Concert } from '../api.ts';
 import { Chat } from '../chat.tsx';
@@ -51,7 +52,7 @@ function Room({ concert: c, offset, reload }: { concert: Concert; offset: number
   });
   const [extra, setExtra] = useState<Counts>({ hearts: 0, claps: 0, flames: 0 });
   useEffect(() => setExtra({ ...mine.current }), [room.reactions]);
-  const status = room.stream?.status ?? c.status, live = status === 'live', ended = status === 'ended';
+  const status = shownStatus(room.stream?.status ?? c.status, room.stream?.startsAt ?? c.startsAt, Date.now() + offset), live = status === 'live', ended = status === 'ended';
   useEffect(() => { if (status !== c.status) reload(); }, [status, c.status, reload]);
   // Blocked or replaced: load the page state again, which closes the room.
   useEffect(() => { if (refused) { reload(); const again = setInterval(reload, 3000); return () => clearInterval(again); } }, [refused, reload]);

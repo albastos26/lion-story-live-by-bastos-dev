@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/screenshots/accueil.jpg" alt="Page d’accueil de Lion Story Live avec l’affiche du Love and Unity Concert" width="100%">
+<img src="docs/screenshots/accueil.jpg" alt="Page d’accueil entre deux concerts : le lion, sa crinière de barres de son et l’affiche du concert passé" width="100%">
 
 # Lion Story Live
 
@@ -56,6 +56,7 @@ sequenceDiagram
 
 ![La salle pendant un direct, sur ordinateur](docs/screenshots/salle.jpg)
 
+- **Un accueil qui vit entre deux concerts** : on fait glisser l’affiche du dernier concert, et le lion apparaît derrière. Ses yeux suivent le doigt et sa crinière bat comme un égaliseur.
 - **Pensé d’abord pour le téléphone**, sans application ni mot de passe.
 - **Français ou anglais** selon le navigateur, avec l’heure de Kigali et l’heure du spectateur.
 - **Chat, cœurs, bravos et feux** qui montent sur la vidéo.

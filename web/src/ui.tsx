@@ -91,6 +91,13 @@ export function CopyRow({ label, value, secret }: { label: string; value: string
 }
 
 /** Countdown that follows the server clock, so a wrong clock on the phone does not matter. */
+/** Who built the site. Dark on every background, so it is seen without shouting. */
+export const Maker = () => (
+  <a className="maker" href="https://albastos.vercel.app" target="_blank" rel="noopener" aria-label={`${t('Site réalisé par Bastos')}, albastos.vercel.app`}>
+    <small>{t('Site réalisé par')}</small><i aria-hidden="true" /><span>albastos.vercel.app</span>
+  </a>
+);
+
 export function useNow(offset = 0) {
   const [now, set] = useState(() => Date.now() + offset);
   useEffect(() => { const t = setInterval(() => set(Date.now() + offset), 1000); return () => clearInterval(t); }, [offset]);
